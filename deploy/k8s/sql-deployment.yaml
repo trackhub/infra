@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trackhub-sql
+  labels:
+    app: trackhub-sql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trackhub-sql
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: trackhub-sql
+    spec:
+      containers:
+        - name: mariadb
+          image: mariadb:10.3
+          ports:
+            - containerPort: 3306
+          envFrom:
+            - secretRef:
+                name: trackhub-sql
+          volumeMounts:
+            - name: db-data
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: db-data
+          persistentVolumeClaim:
+            claimName: trackhub-sql-pvc

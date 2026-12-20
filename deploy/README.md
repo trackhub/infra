@@ -1,0 +1,38 @@
+# namespace creation
+```
+kubectl create namespace trackhub
+```
+
+# secrets creation from a file
+```
+kubectl -n "$NAMESPACE" create secret generic trackhub-api-env \
+        --from-env-file=config/.env \
+        --dry-run=client -o yaml | kubectl apply -f -
+
+```
+
+# List secrets
+```
+kubectl get secret trackhub-api -n trackhub -o jsonpath='{.data}'
+{"PORT":"xxx","SQL_DATABASE":"yyy",.....}
+```
+
+# SQL secrets
+```
+kubectl create secret generic trackhub-sql \
+  --from-literal=MYSQL_ROOT_PASSWORD=<pass>> \
+  --from-literal=MYSQL_DATABASE=gps \
+  --from-literal=MYSQL_USER=gps \
+  --from-literal=MYSQL_PASSWORD=<pass>>
+```
+
+# kube apply
+```
+kubectl apply -f deploy/k8s/
+```
+
+# Get secret
+```
+kubectl get secret trackhub-sql -o jsonpath='{.data.MYSQL_ROOT_PASSWORD}' | base64 -d && echo
+```
+
