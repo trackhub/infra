@@ -6,7 +6,18 @@ metadata:
     app: trackhub-api
 spec:
   rules:
-    - http:
+    - host: api.track-hub.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: trackhub-api
+                port:
+                  number: 80
+    - host: api-prod-preview.track-hub.com
+      http:
         paths:
           - path: /
             pathType: Prefix
