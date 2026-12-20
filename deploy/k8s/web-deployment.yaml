@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
         - name: trackhub-web
-          image: localhost:5000/trackhub-web:latest
-          imagePullPolicy: IfNotPresent
+          image: localhost:5000/trackhub-web-prod:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 80
           env:
