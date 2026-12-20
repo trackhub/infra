@@ -6,6 +6,7 @@ TAG=$(date +%F)_$(date +%s)
 BUILD_PATH=builds/$TAG
 REGISTRY="${REGISTRY:-localhost:5000}"
 IMAGE_NAME="${REGISTRY}/trackhub-api:${TAG}"
+IMAGE_NAME_LATEST="${REGISTRY}/trackhub-api-web-prod:latest"
 NAMESPACE="trackhub"
 
 echo "Build path $BUILD_PATH"
@@ -19,6 +20,7 @@ podman build --tag=trackhub-api-web "$BUILD_PATH/docker/web/"
 
 echo "Building container image $IMAGE_NAME"
 podman build -t "$IMAGE_NAME" -f "$BUILD_PATH/docker/web/prod/Dockerfile" "$BUILD_PATH"
+podman build -t "$IMAGE_IMAGE_NAME_LATEST" -f "$BUILD_PATH/docker/web/prod/Dockerfile" "$BUILD_PATH"
 
 echo "Pushing image to registry $REGISTRY"
 podman push --tls-verify=false "$IMAGE_NAME"
