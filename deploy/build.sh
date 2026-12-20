@@ -22,6 +22,7 @@ podman build -t "$IMAGE_NAME" -f "$BUILD_PATH/docker/web/prod/Dockerfile" "$BUIL
 
 echo "Pushing image to registry $REGISTRY"
 podman push --tls-verify=false "$IMAGE_NAME"
+podman push --tls-verify=false "trackhub-api-web-prod"
 
 echo "Applying k3s manifests"
 kubectl -n "$NAMESPACE" apply -f "k8s/"

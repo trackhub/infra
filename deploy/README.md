@@ -32,9 +32,14 @@ kubectl create secret generic trackhub-sql -n trackhub \
   --from-literal=MYSQL_PASSWORD=PASSSSSS
 ```
 
+# Get pods
+```
+kubectl get pods,svc,pvc,secrets -n trackhub
+```
+
 # kube apply
 ```
-kubectl apply -f k8s/
+kubectl apply -f k8s/ -n trackhub
 ```
 
 # Get secret
