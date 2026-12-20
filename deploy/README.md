@@ -35,6 +35,8 @@ kubectl create secret generic trackhub-sql -n trackhub \
 # Get pods
 ```
 kubectl get pods,svc,pvc,secrets -n trackhub
+
+kubectl logs  -n trackhub --previous pod/trackhub-api-79b9b5547f-8bvkp
 ```
 
 # kube apply
@@ -46,4 +48,3 @@ kubectl apply -f k8s/ -n trackhub
 ```
 kubectl get secret trackhub-sql -o jsonpath='{.data.MYSQL_ROOT_PASSWORD}' | base64 -d && echo
 ```
-
