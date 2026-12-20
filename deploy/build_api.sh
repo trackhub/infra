@@ -3,7 +3,7 @@
 set -e
 
 TAG=$(date +%F)_$(date +%s)
-BUILD_PATH=builds/$TAG
+BUILD_PATH=builds/api_$TAG
 REGISTRY="${REGISTRY:-localhost:5000}"
 IMAGE_NAME="${REGISTRY}/trackhub-api:${TAG}"
 IMAGE_NAME_LATEST="${REGISTRY}/trackhub-api-web-prod:latest"
