@@ -24,6 +24,13 @@ spec:
           envFrom:
             - secretRef:
                 name: trackhub-sql
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 1
+              memory: 512Mi
           volumeMounts:
             - name: db-data
               mountPath: /var/lib/mysql
