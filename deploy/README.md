@@ -17,18 +17,24 @@ kubectl get secret trackhub-api -n trackhub -o jsonpath='{.data}'
 {"PORT":"xxx","SQL_DATABASE":"yyy",.....}
 ```
 
+# update secrets
+```
+ubectl patch secret trackhub-api -n trackhub \
+      -p '{"stringData":{"SQL_PASS":"PASSSSSSSSS"}}'
+```
+
 # SQL secrets
 ```
-kubectl create secret generic trackhub-sql \
-  --from-literal=MYSQL_ROOT_PASSWORD=<pass>> \
+kubectl create secret generic trackhub-sql -n trackhub \
+  --from-literal=MYSQL_ROOT_PASSWORD=PASSSSSSSSS \
   --from-literal=MYSQL_DATABASE=gps \
   --from-literal=MYSQL_USER=gps \
-  --from-literal=MYSQL_PASSWORD=<pass>>
+  --from-literal=MYSQL_PASSWORD=PASSSSSS
 ```
 
 # kube apply
 ```
-kubectl apply -f deploy/k8s/
+kubectl apply -f k8s/
 ```
 
 # Get secret

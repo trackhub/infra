@@ -2,8 +2,6 @@
 
 set -e
 
-# @TODO network isolation
-
 TAG=$(date +%F)_$(date +%s)
 BUILD_PATH=builds/$TAG
 REGISTRY="${REGISTRY:-localhost:5000}"
