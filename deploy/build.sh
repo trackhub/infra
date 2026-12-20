@@ -24,7 +24,7 @@ echo "Pushing image to registry $REGISTRY"
 podman push --tls-verify=false "$IMAGE_NAME"
 
 echo "Applying k3s manifests"
-kubectl -n "$NAMESPACE" apply -f "$BUILD_PATH/deploy/k8s/"
+kubectl -n "$NAMESPACE" apply -f "k8s/"
 
 echo "Updating deployment image to $IMAGE_NAME"
 kubectl -n "$NAMESPACE" set image deployment/trackhub-api trackhub-api="$IMAGE_NAME"
