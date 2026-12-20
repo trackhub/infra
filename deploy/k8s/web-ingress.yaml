@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: trackhub-web
+  labels:
+    app: trackhub-web
+spec:
+  rules:
+    - host: track-hub.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: trackhub-web
+                port:
+                  number: 80
+    - host: web-prod-review.track-hub.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: trackhub-web
+                port:
+                  number: 80

@@ -7,6 +7,9 @@ resources:
   - api-deployment.yaml
   - api-service.yaml
   - api-ingress.yaml
+  - web-deployment.yaml
+  - web-service.yaml
+  - web-ingress.yaml
   - sql-pvc.yaml
   - sql-deployment.yaml
   - sql-service.yaml

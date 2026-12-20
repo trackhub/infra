@@ -15,6 +15,9 @@ spec:
         - podSelector:
             matchLabels:
               app: trackhub-api
+        - podSelector:
+            matchLabels:
+              app: trackhub-web
       ports:
         - protocol: TCP
           port: 3306

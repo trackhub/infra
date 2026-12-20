@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trackhub-web
+  labels:
+    app: trackhub-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trackhub-web
+  template:
+    metadata:
+      labels:
+        app: trackhub-web
+    spec:
+      containers:
+        - name: trackhub-web
+          image: localhost:5000/trackhub-web:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          env:
+            - name: WEB_UID
+              value: "33"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 1
+              memory: 1024Mi
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 30
+            periodSeconds: 20
