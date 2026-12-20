@@ -20,11 +20,11 @@ podman build --tag=trackhub-api-web "$BUILD_PATH/docker/web/"
 
 echo "Building container image $IMAGE_NAME"
 podman build -t "$IMAGE_NAME" -f "$BUILD_PATH/docker/web/prod/Dockerfile" "$BUILD_PATH"
-podman build -t "$IMAGE_IMAGE_NAME_LATEST" -f "$BUILD_PATH/docker/web/prod/Dockerfile" "$BUILD_PATH"
+podman build -t "$IMAGE_NAME_LATEST" -f "$BUILD_PATH/docker/web/prod/Dockerfile" "$BUILD_PATH"
 
 echo "Pushing image to registry $REGISTRY"
 podman push --tls-verify=false "$IMAGE_NAME"
-podman push --tls-verify=false "trackhub-api-web-prod"
+podman push --tls-verify=false "$IMAGE_NAME_LATEST"
 
 echo "Applying k3s manifests"
 kubectl -n "$NAMESPACE" apply -f "k8s/"
