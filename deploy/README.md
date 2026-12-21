@@ -47,4 +47,5 @@ kubectl apply -f k8s/ -n trackhub
 # Get secret
 ```
 kubectl get secret trackhub-sql -o jsonpath='{.data.MYSQL_ROOT_PASSWORD}' | base64 -d && echo
+kubectl get secret -n trackhub trackhub-api -o json | jq '.data | map_values(@base64d)'
 ```
