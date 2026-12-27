@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-api-to-sql
+  labels:
+    app: trackhub-sql
+spec:
+  podSelector:
+    matchLabels:
+      app: trackhub-sql
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: trackhub-api
+        - podSelector:
+            matchLabels:
+              app: trackhub-web
+      ports:
+        - protocol: TCP
+          port: 3306

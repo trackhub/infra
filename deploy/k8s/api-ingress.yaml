@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: trackhub-api
+  labels:
+    app: trackhub-api
+spec:
+  rules:
+    - host: api.track-hub.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: trackhub-api
+                port:
+                  number: 80
+    - host: api-prod-preview.track-hub.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: trackhub-api
+                port:
+                  number: 80
